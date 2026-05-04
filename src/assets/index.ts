@@ -6,4 +6,5 @@ export const appIcons = {
 
 export const appImages = {
     thumbnail_large: require('./images/thumb-big.png'),
+    background: require('./images/bg.jpeg'),
 }

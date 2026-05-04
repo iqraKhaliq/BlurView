@@ -51,7 +51,7 @@ export default AppHeader;
 
 export const containerStyle = (topInset: number): ViewStyle => ({
   alignItems: 'center',
-  backgroundColor: appColors.background,
+  backgroundColor: 'transparent',
   paddingTop: topInset ? 3 : 12,
   paddingBottom: 8,
   flexDirection: 'row',

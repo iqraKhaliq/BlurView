@@ -8,13 +8,13 @@ import {
   View,
 } from 'react-native';
 
-import BlurView from '@sbaiahmed1/react-native-blur';
+import { LiquidGlassView } from '@sbaiahmed1/react-native-blur';
 import dayjs from 'dayjs';
 import dayjsLocaleEnUS from 'dayjs/locale/en';
 
-import TextWrapper from '../wrappers/text-wrapper';
 import { appIcons, appImages } from '../../assets';
 import { appColors } from '../../theme';
+import TextWrapper from '../wrappers/text-wrapper';
 
 const advancedFormat = require('dayjs/plugin/advancedFormat');
 
@@ -27,49 +27,49 @@ interface ShiftCardProps {
   isHidden?: boolean;
 }
 
-const ShiftCard = ({ onPress, item, isHidden = false }: ShiftCardProps) => {
+const ShiftCard = ({ onPress, item }: ShiftCardProps) => {
   const styles = useMemo(() => createStyles(), []);
 
   return (
-    <Pressable style={styles.container} onPress={() => onPress?.()}>
-      <ImageBackground
-        source={appImages.thumbnail_large}
-        imageStyle={styles.imageStyle}
-        style={styles.imageContainer}
+    <Pressable onPress={() => onPress?.()}>
+      <LiquidGlassView
+        glassType="clear"
+        glassOpacity={0.4}
+        style={styles.container}
+        glassTintColor={appColors.white}
       >
-        <Image source={appIcons.filled_heart} style={styles.favIconStyle} />
-      </ImageBackground>
-      <View style={styles.middleContainer}>
-        <TextWrapper
-          text={item?.title ?? 'Michigan Urology Center'}
-          textStyle={styles.titleStyle}
-        />
-        <View style={styles.ratingView}>
-          <Image source={appIcons.filled_star} style={styles.starStyle} />
-          <TextWrapper text={`5.0 (40)`} textStyle={styles.ratingText} />
+        <ImageBackground
+          source={appImages.thumbnail_large}
+          imageStyle={styles.imageStyle}
+          style={styles.imageContainer}
+        >
+          <Image source={appIcons.filled_heart} style={styles.favIconStyle} />
+        </ImageBackground>
+        <View style={styles.middleContainer}>
+          <TextWrapper
+            text={item?.title ?? 'Michigan Urology Center'}
+            textStyle={styles.titleStyle}
+          />
+          <View style={styles.ratingView}>
+            <Image source={appIcons.filled_star} style={styles.starStyle} />
+            <TextWrapper text={`5.0 (40)`} textStyle={styles.ratingText} />
+          </View>
+          <TextWrapper
+            text={'Ann Arbor, MI (2.1 miles)'}
+            textStyle={styles.textStyle}
+          />
+          <TextWrapper
+            text={`${dayjs().format('MMM Do, hh:mm A')} - ${dayjs().format(
+              'hh:mm A',
+            )}`}
+            textStyle={styles.textStyle}
+          />
+          <TextWrapper text={'IM, FM'} textStyle={styles.textStyle} />
         </View>
-        <TextWrapper
-          text={'Ann Arbor, MI (2.1 miles)'}
-          textStyle={styles.textStyle}
-        />
-        <TextWrapper
-          text={`${dayjs().format('MMM Do, hh:mm A')} - ${dayjs().format(
-            'hh:mm A',
-          )}`}
-          textStyle={styles.textStyle}
-        />
-        <TextWrapper text={'IM, FM'} textStyle={styles.textStyle} />
-      </View>
-      <View style={styles.rightContainer}>
-        <TextWrapper text={`$175/hr`} textStyle={styles.priceText} />
-      </View>
-      {isHidden && (
-        <BlurView
-          blurAmount={10}
-          blurType={'regular'}
-          style={StyleSheet.absoluteFill}
-        />
-      )}
+        <View style={styles.rightContainer}>
+          <TextWrapper text={`$175/hr`} textStyle={styles.priceText} />
+        </View>
+      </LiquidGlassView>
     </Pressable>
   );
 };
@@ -81,7 +81,7 @@ const createStyles = () =>
     container: {
       borderRadius: 12,
       padding: 12,
-      backgroundColor: appColors.black0001,
+      backgroundColor: 'transparent',
       marginVertical: 4,
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -105,7 +105,7 @@ const createStyles = () =>
     },
     rightContainer: {
       width: '15%',
-      backgroundColor: appColors.black0002,
+      backgroundColor: appColors.white,
       paddingVertical: 3,
       borderRadius: 100,
       alignItems: 'center',
@@ -124,24 +124,24 @@ const createStyles = () =>
       alignItems: 'center',
     },
     ratingText: {
-      color: appColors.gray0002,
+      color: appColors.black0004,
       fontSize: 12,
       fontWeight: '600',
     },
     titleStyle: {
-      color: appColors.gray0002,
+      color: appColors.black0004,
       fontSize: 14,
       fontWeight: 'bold',
       marginBottom: 1,
     },
     textStyle: {
-      color: appColors.gray0003,
+      color: appColors.black0004,
       fontSize: 12,
       fontWeight: '400',
       marginTop: 1,
     },
     priceText: {
-      color: appColors.gray0003,
+      color: appColors.black0004,
       fontSize: 10,
       fontWeight: 'bold',
     },
@@ -164,9 +164,9 @@ const createStyles = () =>
     statusText: {
       position: 'absolute',
       textAlign: 'center',
-      //   fontSize: appSizes.s14,
-      //   fontFamily: appFonts.OpenSans_Bold,
       color: appColors.black,
+      fontSize: 14,
+      fontWeight: 'bold',
     },
     rotatedBox: {
       position: 'absolute',

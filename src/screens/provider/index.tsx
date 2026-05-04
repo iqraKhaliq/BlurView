@@ -6,20 +6,20 @@ import { AppHeader, EmptyView, ShiftCard } from '../../components';
 import { dummyData } from '../../constants';
 import { keyExtractor } from '../../helpers';
 import styles from './styles';
+import { ImageBackground } from 'react-native';
+import { appImages } from '../../assets';
 
 interface renderItemProps {
   item: { id: number; title: string };
-  index: number;
+  index?: number;
 }
 const Provider = () => {
   const navigation = useNavigation();
 
-  const renderShiftItem = ({ item, index }: renderItemProps) => {
-    const hidden = index > 3;
+  const renderShiftItem = ({ item }: renderItemProps) => {
     return (
       <ShiftCard
         item={item}
-        isHidden={hidden}
         onPress={() => {
           navigation.navigate('provider_details');
         }}
@@ -27,18 +27,23 @@ const Provider = () => {
     );
   };
   return (
-    <SafeAreaView style={styles.container}>
-      <AppHeader title="Provider" />
-      <FlashList
-        bounces={false}
-        data={dummyData ?? []}
-        keyExtractor={keyExtractor}
-        renderItem={renderShiftItem}
-        style={styles.flashlistStyle}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={<EmptyView title={'No shifts available'} />}
-      />
-    </SafeAreaView>
+    <ImageBackground
+      source={appImages.background}
+      style={styles.backgroundStyle}
+    >
+      <SafeAreaView style={styles.container}>
+        <AppHeader title="Provider" />
+        <FlashList
+          bounces={false}
+          data={dummyData ?? []}
+          keyExtractor={keyExtractor}
+          renderItem={renderShiftItem}
+          style={styles.flashlistStyle}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={<EmptyView title={'No shifts available'} />}
+        />
+      </SafeAreaView>
+    </ImageBackground>
   );
 };
 

@@ -1,14 +1,16 @@
 import { StyleSheet } from "react-native";
-import { appColors } from "../../theme";
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: appColors.background,
     },
     flashlistStyle: {
         paddingHorizontal: 16,
     },
+    backgroundStyle: {
+        width: '100%',
+        flex: 1
+    }
 });
 
 export default styles;

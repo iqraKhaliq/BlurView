@@ -10,6 +10,7 @@ export const appColors = {
     black0001: '#292929',
     black0002: '#3a3a3a',
     black0003: '#2d2d2d',
+    black0004: '#36454F',
 
     gray0001: '#6e6e6e',
     gray0002: '#dedede',

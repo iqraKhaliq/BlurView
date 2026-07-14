@@ -3,9 +3,10 @@ import React from 'react';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { Provider, ProviderDetails } from '../screens';
 import { RootStackParamList } from '../constants';
 import { appColors } from '../theme';
+import { AppNavigator } from './app-navigator';
+import { Splash } from '../screens';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -22,10 +23,10 @@ export function RootNavigator() {
     <NavigationContainer theme={MyTheme}>
       <Stack.Navigator
         screenOptions={{ headerShown: false }}
-        initialRouteName="provider"
+        initialRouteName="splash"
       >
-        <Stack.Screen name="provider" component={Provider} />
-        <Stack.Screen name="provider_details" component={ProviderDetails} />
+        <Stack.Screen name="splash" component={Splash} />
+        <Stack.Screen name="app" component={AppNavigator} />
       </Stack.Navigator>
     </NavigationContainer>
   );

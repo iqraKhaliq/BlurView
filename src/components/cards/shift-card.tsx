@@ -65,8 +65,10 @@ const ShiftCard = ({ onPress, item, isHidden = false }: ShiftCardProps) => {
       </View>
       {isHidden && (
         <BlurView
-          blurAmount={10}
-          blurType={'regular'}
+          blurAmount={100}
+          blurType={'extraDark'}
+          // blurAmount={10}
+          // blurType={'regular'}
           style={StyleSheet.absoluteFill}
         />
       )}

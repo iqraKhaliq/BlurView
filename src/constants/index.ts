@@ -1,7 +1,8 @@
 import { dummyData } from './general';
-import type { RootStackParamList } from './routes';
+import type { RootStackParamList, AppStackParamList } from './routes';
 
 export {
     RootStackParamList,
-    dummyData
+    dummyData,
+    AppStackParamList,
 }
